@@ -9,6 +9,7 @@ from exorad.utils.exolib import (
     paosPSF,
     pixel_based_psf,
 )
+from exorad.utils.psf_exosim import exosim_psf, psf_oversampling
 
 from .instrument import Instrument
 
@@ -65,6 +66,14 @@ class Photometer(Instrument):
                 delta_pix=self.description["detector"]["delta_pix"]["value"],
                 filename=psfFilename,
             )
+        elif psf_format == "exosim":
+            # HDF5 in the PAOS layout, resampled as ExoSim does (axis 0 = y)
+            prf, pixel_rf, extent = exosim_psf(
+                wl=self.table["Wavelength"],
+                delta_pix=self.description["detector"]["delta_pix"]["value"],
+                filename=psfFilename,
+                oversampling=psf_oversampling(self.description["PSF"]),
+            )
 
         else:
             prf, pixel_rf, extent = binnedPSF(
@@ -112,12 +121,21 @@ class Photometer(Instrument):
                 )
                 window_size_px = [np.pi * aper_radius**2 * u.Unit("")]
             else:
+                # find_aperture_radius measures F * wavelength in samples of
+                # the PRF: the ExoSim format is sampled on sub-pixels
+                wl_in_samples = self.table["Wavelength"]
+                if psf_format == "exosim":
+                    sub = (
+                        self.description["detector"]["delta_pix"]["value"]
+                        / psf_oversampling(self.description["PSF"])
+                    ).to(u.micron)
+                    wl_in_samples = (self.table["Wavelength"] / sub.value).to(u.micron)
                 aper_radius = find_aperture_radius(
                     prf,
                     self.description["aperture"]["EnE"]["value"],
                     self.description["Fnum_x"]["value"],
                     self.description["Fnum_y"]["value"],
-                    self.table["Wavelength"],
+                    wl_in_samples,
                 )
                 window_size_px = (
                     np.pi

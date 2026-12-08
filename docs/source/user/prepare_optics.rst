@@ -97,6 +97,46 @@ For example:
         <emissivity>1</emissivity>
     </opticalElement>
 
+Curves from a data file or an HDF5 file
+---------------------------------------
+
+Instead of constants, the transmission (or reflectivity) and the emissivity of an element can be read as curves of wavelength. They are interpolated linearly on the wavelength grid, and they are zero outside the tabulated range.
+
+From a table, with :xml:`datafile`, the columns are found by name: :xml:`use` or :xml:`efficiency_key` names the transmission column, :xml:`emissivity_key` the emissivity column (``Emissivity`` or ``emissivity`` if not given), and :xml:`wl_col_name` the wavelength column (``Wavelength`` or ``wavelength`` if not given).
+
+From an HDF5 file, such as the export of the Ariel parameter database, the element uses the same keys as ExoSim 2:
+
+.. code-block:: xml
+
+    <opticalElement>M2
+        <type>surface</type>
+        <temperature unit='K'>60</temperature>
+        <hdf5_file>__ConfigPath__/surfaces/20250506_ITER_6.hdf5</hdf5_file>
+        <group_key>ta/m2</group_key>
+        <wavelength_key>wavelength</wavelength_key>
+        <efficiency_key>reflectivity.eol</efficiency_key>
+        <emissivity_key>emissivity</emissivity_key>
+    </opticalElement>
+
+Each curve is read with its own wavelengths, in micron, so the transmission and the emissivity can be tabulated on different grids. Inside the group, a curve can be a dataset next to the wavelength dataset, or a subgroup named after the curve that holds both, as in the database export (``ta/m2/reflectivity.eol/reflectivity.eol`` and ``ta/m2/reflectivity.eol/wavelength``). Without :xml:`efficiency_key` the transmission is 1. Without :xml:`emissivity_key` the element follows the usual rules: the :xml:`emissivity` constant if there is one, 1 for a detector box, 0 otherwise. This last rule differs from ExoSim 2, where an element with a temperature and no emissivity emits as a black body of emissivity 1.
+
+One curve can come from another source. Put the curve name in front of :xml:`hdf5_file`, :xml:`group_key` or :xml:`wavelength_key` and the new value is used for that curve only, as in ExoSim 2. In the database export M1 has a reflectivity but no emissivity; this element takes its emissivity from the group of M2:
+
+.. code-block:: xml
+
+    <opticalElement>M1
+        <type>surface</type>
+        <temperature unit='K'>60</temperature>
+        <hdf5_file>__ConfigPath__/surfaces/20250506_ITER_6.hdf5</hdf5_file>
+        <group_key>ta/m1</group_key>
+        <wavelength_key>wavelength</wavelength_key>
+        <efficiency_key>reflectivity.eol</efficiency_key>
+        <emissivity_key>emissivity</emissivity_key>
+        <emissivity_group_key>ta/m2</emissivity_group_key>
+    </opticalElement>
+
+:xml:`emissivity_hdf5_file` and :xml:`emissivity_wavelength_key` take it from another file, and the :xml:`efficiency_` keys do the same for the transmission.
+
 Where the path lives
 ===================
 

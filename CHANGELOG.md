@@ -10,6 +10,17 @@ Unreleased changes live as fragments in `changelog.d/` and are merged here by
 
 <!-- scriv-insert-here -->
 
+## [2.4.0] - HDF5 optical elements and ExoSim PSFs
+
+### Added
+
+- An HDF5 optical element can read each curve from its own source, as in ExoSim 2: `efficiency_hdf5_file`, `efficiency_group_key` and `efficiency_wavelength_key` (and the same with `emissivity_`) replace `hdf5_file`, `group_key` and `wavelength_key` for that curve only. A mirror can then take its reflectivity from its own group of the database export and its emissivity from the group of another mirror or from another file. Elements without these keys are read as before.
+
+- Optical elements can read their transmission and emissivity curves from an HDF5 file, with the keys ExoSim 2 uses for the Ariel parameter database export: `hdf5_file`, `group_key`, `wavelength_key`, `efficiency_key` and `emissivity_key`. Each curve keeps its own wavelength grid (micron) and is interpolated linearly, zero outside its range. A curve can be a dataset next to the wavelengths or a subgroup named after the curve, as in the database export.
+- For a data table (`datafile`), `efficiency_key` and `emissivity_key` name the transmission and emissivity columns, as in ExoSim 2.
+
+- PSF format `exosim`: an HDF5 file in the PAOS layout read the way ExoSim 2 reads it (`exorad.utils.psf_exosim`), with the same flux-conserving rebinning onto sub-pixels, the same wavelength interpolation and the same stretching outside the sampled wavelengths, so that ExoRad and ExoSim use the same PSF. `<oversampling>` sets the sub-pixels per pixel (default 3). Its array axes are defined (axis 0 along y, axis 1 along x): the spectrometer pixel-response gain sums the PSF along the dispersion, and an `EnE` aperture is measured on the sub-pixel grid. The `paos` format and the others are unchanged.
+
 ## [2.3.0] - MCP server
 
 ### Added

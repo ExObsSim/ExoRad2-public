@@ -7,6 +7,7 @@ from scipy.interpolate import interp1d
 
 from exorad.models.signal import CountsPerSeconds, CustomSignal, Signal
 from exorad.utils.exolib import binnedPSF, paosPSF, pixel_based_psf
+from exorad.utils.psf_exosim import exosim_psf, psf_oversampling
 
 from .instrument import Instrument
 
@@ -184,6 +185,13 @@ class Spectrometer(Instrument):
                 prf, pixel_prf, _extent = paosPSF(
                     wl=[wl] * u.micron, delta_pix=delta, filename=psf_file
                 )
+            elif psf_format == "exosim":
+                prf, pixel_prf, _extent = exosim_psf(
+                    wl=[wl] * u.micron,
+                    delta_pix=delta,
+                    filename=psf_file,
+                    oversampling=psf_oversampling(self.description["PSF"]),
+                )
             else:
                 prf, pixel_prf, _extent = binnedPSF(
                     self.description["Fnum_x"]["value"],
@@ -193,7 +201,13 @@ class Spectrometer(Instrument):
                     psf_file,
                 )
 
-            _gain_prf[k] = np.max(prf.sum(axis=0) / pixel_prf.sum(axis=0).max())
+            if psf_format == "exosim":
+                # axis 0 is y (spatial), axis 1 is x (dispersion): the
+                # brightest pixel of a continuum is the peak of the spatial
+                # profile, the PSF summed along the dispersion
+                _gain_prf[k] = np.max(prf.sum(axis=1) / pixel_prf.sum(axis=1).max())
+            else:
+                _gain_prf[k] = np.max(prf.sum(axis=0) / pixel_prf.sum(axis=0).max())
             prfs += [prf]
 
             if "WFErms" in self.description.keys():

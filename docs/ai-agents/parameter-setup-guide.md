@@ -38,7 +38,13 @@ root
 │   └── customNoise                # value in ppm + <name>; may be repeated
 ├── optics
 │   └── opticalElement …           # telescope surfaces (type, temperature,
-│                                    emissivity, transmission | reflectivity)
+│                                    emissivity, transmission | reflectivity,
+│                                    or curves: datafile + use / efficiency_key /
+│                                    emissivity_key, or hdf5_file + group_key +
+│                                    wavelength_key + efficiency_key /
+│                                    emissivity_key as in ExoSim 2; a curve can
+│                                    override the source with e.g.
+│                                    emissivity_group_key)
 └── channel  (one per photometer / spectrometer)
     ├── channelClass               # Photometer | Spectrometer
     ├── wl_min / wl_max

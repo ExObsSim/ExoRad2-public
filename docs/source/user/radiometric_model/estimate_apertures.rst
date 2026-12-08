@@ -80,6 +80,33 @@ energy. The window is that radius as a circular area,
 (:math:`W = \pi r^2` for a pixel-based PSF), and ``EnE`` is used as the
 aperture correction on the signal.
 
+PSF read as ExoSim reads it
+---------------------------
+
+A ``<PSF>`` with ``<format>exosim</format>`` is an HDF5 file in the PAOS
+layout (one group per wavelength in micron, each holding ``amplitude``, ``dy``,
+``dx`` and ``wl``), read by :func:`~exorad.utils.psf_exosim.exosim_psf` exactly
+as ExoSim 2 reads it, so that the two codes use the same PSF:
+
+.. code-block:: xml
+
+   <PSF> path/to/psf.h5
+       <format> exosim </format>
+       <oversampling> 3 </oversampling>   <!-- sub-pixels per pixel, default 3 -->
+   </PSF>
+
+Each sample is the energy in its cell. The images are rebinned exactly onto
+sub-pixels of :math:`\delta_{pix}` divided by the oversampling (the energy is
+conserved), interpolated linearly between the sampled wavelengths and stretched
+in proportion to the wavelength outside them. The pixel response is a box of
+one pixel, so the peak of the PRF is the largest fraction of the energy a pixel
+can collect over the sub-pixel phases. Array axis 0 is :math:`y` (the spatial
+direction of a spectrometer) and axis 1 is :math:`x`; for a spectrometer the
+pixel-response gain is the peak of the spatial profile, the PSF summed along
+the dispersion. The window covers the whole file array, since ExoRad does not
+know the detector size, so no energy is cut. The older ``paos`` format reads
+another HDF5 layout (with ``extent`` and ``fratio``) and is unchanged.
+
 Spectrometer window
 ===================
 
