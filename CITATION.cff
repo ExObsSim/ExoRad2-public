@@ -24,8 +24,8 @@ repository-code: "https://github.com/ExObsSim/ExoRad2-public"
 url: "https://exorad2-public.readthedocs.io/en/latest/"
 license: BSD-3-Clause
 doi: 10.5281/zenodo.8367214
-version: 2.4.0
-date-released: 2026-12-08
+version: 2.4.1
+date-released: 2026-12-11
 keywords:
   - exoplanets
   - radiometry

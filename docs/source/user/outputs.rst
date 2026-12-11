@@ -4,16 +4,15 @@
 Understanding the outputs
 =========================
 
-The output is a single HDF5_ file, readable with viewers such as HDFView_ and
-HDFCompass_ and with the h5py_ Python API. This page describes its layout and
+The output is a single HDF5_ file. We can read it with viewers such as HDFView_ and
+HDFCompass_, or with the h5py_ Python API. In this page we describe its layout and
 every column of the two tables ExoRad produces.
 
 .. image:: _static/output_main.png
    :width: 600
 
-At the top level there are three groups: ``info`` (the file metadata and the
-package version), ``payload`` (the built instrument) and ``targets`` (the
-results).
+At the top level there are three groups: ``info`` contains the file metadata and
+the package version, ``payload`` the built instrument and ``targets`` the results.
 
 The ``payload`` group
 =====================
@@ -29,17 +28,20 @@ the parsed XML.
 .. image:: _static/output_channels.png
    :width: 600
 
-Each channel group (``Phot``, ``Spec`` in the example) contains:
+Each channel group (``Phot`` and ``Spec`` in the example) contains:
 
 .. image:: _static/output_spec.png
    :width: 600
 
-- a dataset named after the channel — the channel table — plus a text dataset
-  ``<channel>.__table_column_meta__`` with its metadata. Load the pair back
-  into a :class:`astropy.table.QTable` with :func:`~exorad.output.hdf5.hdf5.load`;
-- a ``<channel>_to_group`` group, the same table stored as a nested dictionary;
-- a ``description`` group, the channel's slice of the payload XML;
-- a ``built_instr`` group, the processed data that lets ExoRad reload a built
+- a dataset named after the channel, which is the channel table, plus a text
+  dataset ``<channel>.__table_column_meta__`` with its metadata. We can load the
+  pair back into a :class:`astropy.table.QTable` with
+  :func:`~exorad.output.hdf5.hdf5.load`;
+- a ``<channel>_to_group`` group, with the same table stored as a nested
+  dictionary;
+- a ``description`` group, with the slice of the payload XML that belongs to the
+  channel;
+- a ``built_instr`` group, with the processed data that lets ExoRad reload a built
   channel without rebuilding it.
 
 The channel table
@@ -48,7 +50,7 @@ The channel table
 .. image:: _static/output_spec_table.png
    :width: 600
 
-One row per spectral bin (a single row for a photometer):
+The table has one row per spectral bin, so a photometer has a single row:
 
 .. list-table::
    :header-rows: 1
@@ -89,12 +91,12 @@ One group per target, named after it.
 .. image:: _static/output_target.png
    :width: 600
 
-Inside a target group:
+Inside a target group we find:
 
-- ``star`` — the stellar model and SED;
-- ``foreground`` — each diffuse source;
-- ``skyTransmission`` — the combined transmission of all the foregrounds;
-- ``table`` — the radiometric results.
+- ``star``, with the stellar model and SED;
+- ``foreground``, with each diffuse source;
+- ``skyTransmission``, the combined transmission of all the foregrounds;
+- ``table``, the radiometric results.
 
 The target table
 ----------------
@@ -102,8 +104,8 @@ The target table
 .. image:: _static/output_target_table.png
    :width: 600
 
-One row per spectral bin. The first columns repeat the channel table; the rest
-are the propagated signals and the noise budget.
+Again there is one row per spectral bin. The first columns repeat the channel
+table, and the rest are the propagated signals and the noise budget.
 
 .. list-table::
    :header-rows: 1
@@ -114,9 +116,9 @@ are the propagated signals and the noise budget.
    * - ``chName`` … ``instrument_MaxSignal_inPixel``
      - as in the channel table above
    * - ``<name>_signal``
-     - signal of a diffuse foreground in the bin, in ct/s — for the example
-       payload ``skyFilter_signal`` and ``zodi_signal``
-       (:ref:`foregrounds`)
+     - signal of a diffuse foreground in the bin, in ct/s (for the example
+       payload ``skyFilter_signal`` and ``zodi_signal``, see
+       :ref:`foregrounds`)
    * - ``<name>_MaxSignal_inPixel``
      - its peak per-pixel rate, in ct/s
    * - ``foreground_transmission``
@@ -127,7 +129,7 @@ are the propagated signals and the noise budget.
    * - ``starSignal``
      - total stellar signal collected by the telescope, in ct/s
    * - ``star_signal_inAperture``
-     - stellar signal inside the photometric aperture, in ct/s — the
+     - stellar signal inside the photometric aperture, in ct/s. The
        :ref:`total noise <total_noise>` is normalised against this
    * - ``star_MaxSignal_inPixel``
      - peak stellar rate in a pixel, in ct/s
@@ -139,9 +141,9 @@ are the propagated signals and the noise budget.
    * - ``frameTime``
      - the frame time, in s (:ref:`timing_model`)
    * - ``<signal>_noise``
-     - photon noise of each signal — ``instrument_signal_noise``,
-       ``skyFilter_signal_noise``, ``zodi_signal_noise``,
-       ``star_signal_inAperture_noise`` — in :math:`ct\,s^{-1}\sqrt{hr}`
+     - photon noise of each signal (``instrument_signal_noise``,
+       ``skyFilter_signal_noise``, ``zodi_signal_noise`` and
+       ``star_signal_inAperture_noise``), in :math:`ct\,s^{-1}\sqrt{hr}`
        (:ref:`photon_noise`)
    * - ``darkcurrent_noise``
      - dark-current shot noise, in :math:`ct\,s^{-1}\sqrt{hr}`
@@ -158,8 +160,8 @@ are the propagated signals and the noise budget.
 .. note::
 
    Every noise column is a **one-hour** value. For an integration of duration
-   :math:`t`, multiply ``total_noise`` by :math:`\sqrt{t / 1\,\mathrm{hr}}` to
-   get the fractional noise.
+   :math:`t`, we multiply ``total_noise`` by :math:`\sqrt{t / 1\,\mathrm{hr}}`
+   to get the fractional noise.
 
 .. _HDF5: https://www.hdfgroup.org/solutions/hdf5/
 .. _HDFView: https://www.hdfgroup.org/downloads/hdfview/

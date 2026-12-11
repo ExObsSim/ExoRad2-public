@@ -12,11 +12,11 @@
 # ExoRad 2: The generic point source radiometric model
 
 **ExoRad 2** is a generic radiometric model for point-source photometry and
-spectroscopy. Given the description of an observational target and of an
-instrument, it estimates the performance metrics you need early in a mission or
-instrument design (signal and noise budgets, saturation and frame times,
-photometric apertures and wavelength bins) quickly, and without simulating the
-time-domain focal plane.
+spectroscopy. We give it the description of an observational target and of an
+instrument, and it estimates the performance metrics that are needed early in a
+mission or instrument design (signal and noise budgets, saturation and frame
+times, photometric apertures and wavelength bins). It does this quickly, and
+without simulating the time-domain focal plane.
 
 For each target and for each photometric and spectroscopic channel, ExoRad
 estimates, among others:
@@ -28,8 +28,8 @@ estimates, among others:
 
 ExoRad 2 is the radiometric core of the Ariel radiometric simulator
 [ArielRad](https://doi.org/10.1007/s10686-020-09676-7) and of
-[ExoSim 2](https://exosim2-public.readthedocs.io/). Use it as a standalone
-command-line tool or as a library.
+[ExoSim 2](https://exosim2-public.readthedocs.io/). The user can run it as a
+standalone command-line tool or use it as a library.
 
 > **Do you need the full simulation?**
 > ExoRad gives you signal and noise *budgets*. If you need the time-domain
@@ -65,18 +65,18 @@ pip install -e ".[docs]"     # documentation tools
 
 ## Running ExoRad
 
-Once installed, ExoRad is available as the `exorad` console script. Run
-`exorad --help` for the full list of options and `exorad --version` for the
-installed version.
+Once installed, ExoRad is available as the `exorad` console script. `exorad --help`
+prints the full list of options and `exorad --version` the installed version.
 
-A worked example ships in the `examples/` folder. From the repository root:
+A worked example ships in the `examples/` folder. To try it, run this from the
+repository root:
 
 ```bash
 exorad -p examples/payload_example.xml -t examples/test_target.csv -o example_run/results.h5
 ```
 
-This writes a self-describing HDF5 file to `example_run/results.h5`. Render the
-per-target signal and noise plots with:
+This writes a self-describing HDF5 file to `example_run/results.h5`. We can then
+render the per-target signal and noise plots with:
 
 ```bash
 exorad-plot -i example_run/results.h5 -o example_run/plots/
@@ -86,26 +86,27 @@ If some targets cannot be observed, `exorad` still writes the good ones, prints
 the skipped names on stderr and exits with status 1, so that a batch script
 notices a partial run.
 
-By default each run checks online whether a newer ExoRad release exists. Set
-the environment variable `EXORAD_NO_VERSION_CHECK` to any non-empty value to
-skip the check (`import exorad` never touches the network).
+By default each run checks online whether a newer ExoRad release exists. If you
+do not want this, set the environment variable `EXORAD_NO_VERSION_CHECK` to any
+non-empty value (`import exorad` never touches the network).
 
 `examples/quickstart.ipynb` walks through the same run from the library API.
 
 ## MCP server (AI assistants)
 ExoRad ships an optional [Model Context Protocol](https://modelcontextprotocol.io)
-server so that an MCP-compatible AI assistant can answer questions grounded in the
+server. With it, an MCP-compatible AI assistant can answer questions from the
 documentation, draft and validate a payload XML and a target list, run the
-pipeline as a supervised background job and explain the HDF5 output. Install the
-extra (it is self-contained: no checkout is needed) and run it:
+pipeline as a supervised background job and explain the HDF5 output. We don't
+need a checkout for this, because the extra is self-contained. To install and run
+it:
 
     pip install "exorad[mcp]"
     exorad-mcp --work-dir /path/to/exorad-runs
 
-Point your MCP client at the `exorad-mcp` command (for Claude Code:
-`claude mcp add exorad -- exorad-mcp --work-dir /path/to/exorad-runs`). Add
-`--no-exec` for a server that cannot run anything. It needs `mcp>=2,<3`; running
-pipelines is supported on Linux and macOS. See the
+Then the MCP client needs to know about the `exorad-mcp` command (for Claude Code:
+`claude mcp add exorad -- exorad-mcp --work-dir /path/to/exorad-runs`). If you
+want a server that cannot run anything, add `--no-exec`. It needs `mcp>=2,<3`,
+and running pipelines is supported on Linux and macOS. See the
 [MCP page](https://exorad2-public.readthedocs.io/en/latest/user/mcp.html) for the
 client recipes, the tools and the safety model.
 
@@ -118,7 +119,7 @@ An AI-generated overview of the codebase is also available on
 [DeepWiki](https://deepwiki.com/ExObsSim/ExoRad2-public), and an interactive
 architecture diagram on [GitDiagram](https://gitdiagram.com/ExObsSim/ExoRad2-public).
 Both are generated automatically from the code and may be out of date or
-inaccurate: the documentation above is the reference.
+inaccurate, so the documentation above is the reference.
 
 To build the documentation yourself, install the `docs` extra and run:
 

@@ -4,8 +4,8 @@
 User guide
 ==========
 
-This guide walks through an ExoRad run, from installation to reading the
-output, and explains the radiometric model step by step.
+In this guide we go through an ExoRad run, from the installation to reading the
+output, and we explain the radiometric model step by step.
 
 .. toctree::
     :maxdepth: 2

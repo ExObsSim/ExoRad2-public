@@ -11,7 +11,7 @@ Installation
 ============
 
 ``ModuleNotFoundError: No module named '...'``
-   A runtime dependency is missing. Reinstall the package with its
+   A runtime dependency is missing, so we need to reinstall the package with its
    dependencies:
 
    .. code-block:: console
@@ -22,14 +22,14 @@ Configuration
 =============
 
 ``No input option file found`` / the run stops immediately
-   ExoRad could not open the payload file. Check the path passed to ``-p`` and
-   that the file ends in ``.xml`` (an ``.h5`` file is treated as an
-   already-built payload).
+   ExoRad could not open the payload file. Check the path passed to ``-p``, and
+   check that the file ends in ``.xml``, because an ``.h5`` file is treated as an
+   already-built payload.
 
 ``FileNotFoundError`` on a data file such as ``.../examples/QE.csv``
-   A path in the payload file does not resolve. Paths that contain
-   ``__ConfigPath__`` are rebuilt from the :xml:`<ConfigPath>` value (or the
-   ``config_path`` argument); set it to your ExoRad checkout:
+   A path in the payload file does not resolve. ExoRad rebuilds the paths that
+   contain ``__ConfigPath__`` from the :xml:`<ConfigPath>` value (or the
+   ``config_path`` argument), so we need to set it to our ExoRad checkout:
 
    .. code-block:: xml
 
@@ -38,9 +38,9 @@ Configuration
       </ConfigPath>
 
 ``xml.etree.ElementTree.ParseError: not well-formed``
-   The payload XML is invalid. Common causes: a missing closing tag, an
-   unescaped ``<``, ``>`` or ``&`` in text, or a space in an attribute name.
-   Validate it with:
+   The payload XML is invalid. This usually happens because of a missing closing
+   tag, an unescaped ``<``, ``>`` or ``&`` in the text, or a space in an attribute
+   name. We can validate it with:
 
    .. code-block:: python
 
@@ -50,11 +50,11 @@ Configuration
 ``Channel targetR format unsupported`` / ``Channel targetR missing: native R is assumed``
    The spectrometer :xml:`<targetR>` is neither ``native``, a number, nor a
    ``<datafile>``. See :ref:`wavelength_bin`. If the key is missing entirely,
-   ExoRad warns and uses the native (per-pixel) resolution.
+   ExoRad warns us and uses the native (per-pixel) resolution.
 
 ``Wavelength solution not indicated``
-   A spectrometer channel has no :xml:`<wlSolution>`. Add the wavelength
-   solution data file (see :ref:`prepare_payload`).
+   A spectrometer channel has no :xml:`<wlSolution>`, so we need to add the
+   wavelength solution data file (see :ref:`prepare_payload`).
 
 ``Wavelength column not found in transmission data file``
    A transmission or emissivity data file has no ``Wavelength`` /
@@ -65,7 +65,7 @@ Sources and targets
 ===================
 
 ``OSError: No phoenix path specified``
-   The source is ``phoenix`` but no model directory was given. Add it under
+   The source is ``phoenix`` but no model directory was given. We can add it under
    :xml:`<sourceSpectrum>`, or set the ``PHOENIX_PATH`` environment variable:
 
    .. code-block:: xml
@@ -84,8 +84,8 @@ Sources and targets
 
 ``AttributeError: target information incomplete``
    A target is missing a required stellar quantity. A star needs ``M``,
-   ``Teff``, ``R`` and ``D``; a ``custom`` source needs only ``R`` and ``D``.
-   Check the target list columns and their units:
+   ``Teff``, ``R`` and ``D``, while a ``custom`` source needs only ``R`` and
+   ``D``. Check the columns of the target list and their units:
 
    .. code-block:: text
 
@@ -94,36 +94,36 @@ Sources and targets
 
 ``WARNING: stellar temperature out sed boundaries: Planck star used instead``
    The target temperature is outside the PHOENIX grid, so ExoRad falls back to
-   a black body. Fine for a first estimate; use a target within the grid for a
-   precise SED.
+   a black body. This is fine for a first estimate, but for a precise SED we need
+   a target within the grid.
 
 ``WARNING: source should be dict, not string``
-   :xml:`<sourceSpectrum>` was given as bare text. ExoRad wraps it in a dict
-   and carries on, but the intended form is a value plus its sub-keys (see
+   :xml:`<sourceSpectrum>` was given as bare text. ExoRad wraps it in a dict and
+   carries on, but the intended form is a value plus its sub-keys (see
    :ref:`prepare_target`).
 
 Output
 ======
 
 An existing output file is silently overwritten
-   By default ExoRad removes an existing ``-o`` file before the run. There is
-   no CLI flag to keep it; rename the previous file if you need to.
+   By default ExoRad removes an existing ``-o`` file before the run. There is no
+   CLI flag to keep it, so if we need the previous file we have to rename it.
 
 ``OSError: Unable to open file (file signature not found)``
-   The HDF5 file is truncated, usually from an interrupted run. Delete it and
-   run again.
+   The HDF5 file is truncated, which usually happens after an interrupted run.
+   Delete it and run again.
 
 Expected columns are missing from a target table
-   ``<name>_signal`` columns only appear for foregrounds declared in the
-   :xml:`<common>` section; ``star_signal`` requires a valid source. Run with
-   ``-d`` to see which contributions were computed.
+   The ``<name>_signal`` columns only appear for the foregrounds declared in the
+   :xml:`<common>` section, and ``star_signal`` requires a valid source. To see
+   which contributions were computed, run with ``-d``.
 
 Performance
 ===========
 
 A spectrometer run is slow
-   The stellar SED is sampled at :xml:`<working_R>` (default 6000) in the
-   payload :xml:`<common>` section. Lower it for quick tests:
+   The stellar SED is sampled at :xml:`<working_R>` (default 6000) in the payload
+   :xml:`<common>` section. For quick tests we can lower it:
 
    .. code-block:: xml
 
@@ -132,7 +132,7 @@ A spectrometer run is slow
       </common>
 
 A large target list runs out of memory
-   Process the list in parallel with a bounded thread count, or split it:
+   We can process the list in parallel with a bounded thread count, or split it:
 
    .. code-block:: console
 
@@ -143,7 +143,7 @@ Plots
 
 The ``-P`` plots are blank or a window pops up
    ExoRad and its tests use the non-interactive ``Agg`` backend. If a window
-   appears, force it:
+   appears, we can force it:
 
    .. code-block:: console
 
@@ -152,14 +152,14 @@ The ``-P`` plots are blank or a window pops up
 Getting more detail
 ===================
 
-Run with ``-d`` to log the file paths, the wavelength grids, the transmission
-of each optical element and the per-channel signal and noise. Add ``-l`` to
-also write the log to a timestamped file:
+If we run with ``-d``, ExoRad logs the file paths, the wavelength grids, the
+transmission of each optical element and the signal and noise of each channel.
+Adding ``-l`` also writes the log to a timestamped file:
 
 .. code-block:: console
 
    exorad -p payload.xml -t targets.csv -o out.h5 -d -l
 
-If the problem is not covered here, open an issue on the
-`GitHub repository <https://github.com/ExObsSim/ExoRad2-public/issues>`__ with
+If the problem is not covered here, please open an issue on the
+`GitHub repository <https://github.com/ExObsSim/ExoRad2-public/issues>`__, with
 the full traceback and your configuration files.

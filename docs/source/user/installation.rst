@@ -22,20 +22,20 @@ From source
    cd ExoRad2-public
    pip install .
 
-or, for faster dependency resolution, with `uv <https://docs.astral.sh/uv/>`__:
+or, if we want a faster dependency resolution, with `uv <https://docs.astral.sh/uv/>`__:
 
 .. code-block:: console
 
    uv sync
 
-For development — the test, lint and type-check tools — install the ``dev``
-extra in editable mode:
+For development, we need the test, lint and type-check tools, so we install the
+``dev`` extra in editable mode:
 
 .. code-block:: console
 
    pip install -e ".[dev]"        # or: uv sync --extra dev
 
-An editable install picks up your source edits without reinstalling.
+An editable install picks up the edits we make to the source without reinstalling.
 
 Optional extras
 ===============
@@ -49,13 +49,15 @@ Optional extras
    * - ``mcp``
      - The ``exorad-mcp`` server (``mcp>=2,<3``), which lets an MCP-compatible AI
        assistant search the documentation, draft and validate inputs, run the
-       pipeline and explain the output. The wheel is self-contained: it ships
-       the knowledge base and the examples (about 1.2 MB unpacked). See :ref:`mcp`.
+       pipeline and explain the output. We don't need a checkout for this, because
+       the wheel already contains the knowledge base and the examples (about
+       1.2 MB unpacked). See :ref:`mcp`.
    * - ``mcp-embeddings``
      - ``sentence-transformers``, for the optional semantic ("hybrid") search of
        the MCP knowledge base (``EXORAD_MCP_RETRIEVAL=hybrid``). It pulls in a
-       large dependency stack (PyTorch); install it only if you need it. It
-       does not include ``mcp``: use ``pip install "exorad[mcp,mcp-embeddings]"``.
+       large dependency stack (PyTorch), so install it only if you need it. Note
+       that it does not include ``mcp``, so use
+       ``pip install "exorad[mcp,mcp-embeddings]"``.
 
 .. code-block:: console
 
@@ -64,6 +66,9 @@ Optional extras
 
 Check the install
 =================
+
+To be sure that the installation worked, we can print the version and the help
+message:
 
 .. code-block:: console
 

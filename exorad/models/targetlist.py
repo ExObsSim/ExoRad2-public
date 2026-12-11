@@ -131,6 +131,30 @@ class XLXSTargetList(BaseTargetList):
     def _get_col_values(self, col):
         return [self._get_cell_value(row, col) for row in range(self.tmpSheet.max_row)]
 
+    @staticmethod
+    def _missing_as_nan(values):
+        """Empty cells of a numeric column as NaN.
+
+        ``_get_cell_value`` returns ``""`` for an empty cell, which cannot be
+        multiplied by a unit and is not a number. In a column whose other cells
+        are all numbers, an empty cell is a missing value, for example a star
+        without a K magnitude, and becomes NaN. Columns of text, such as the
+        names, are returned unchanged.
+
+        Examples
+        --------
+        >>> XLXSTargetList._missing_as_nan([7.0, "", 6])
+        [7.0, nan, 6]
+        >>> XLXSTargetList._missing_as_nan(["HD 1", ""])
+        ['HD 1', '']
+        """
+        filled = [v for v in values if v != ""]
+        if not filled or not all(
+            isinstance(v, int | float) and not isinstance(v, bool) for v in filled
+        ):
+            return values
+        return [float("nan") if v == "" else v for v in values]
+
     def __parseData__(self, col_range):
         keys = self._get_row_values(2)[col_range[0] : col_range[1] + 1]
         keys[0] = "name"
@@ -149,7 +173,8 @@ class XLXSTargetList(BaseTargetList):
             else:
                 dim = 1
 
-            obj[key] = self._get_col_values(col)[self.data_row0 :] * dim
+            values = self._missing_as_nan(self._get_col_values(col)[self.data_row0 :])
+            obj[key] = values * dim
 
         return obj
 

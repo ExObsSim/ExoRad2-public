@@ -4,8 +4,8 @@
 Developer guide
 ===============
 
-This guide is for anyone extending ExoRad or contributing to it: the coding
-and documentation conventions, and how a release is cut.
+This guide is for anyone who wants to extend ExoRad or contribute to it. It
+describes the coding and documentation conventions, and how a release is cut.
 
 .. grid:: 2 2 2 2
     :gutter: 3

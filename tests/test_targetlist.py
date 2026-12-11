@@ -1,4 +1,5 @@
 import astropy.units as u
+import numpy as np
 import openpyxl
 import pytest
 from astropy.table import Column, QTable
@@ -143,6 +144,29 @@ class TestXLXSTargetList:
         assert tl.target[0].star.name == "HD 1"
         assert tl.target[0].star.M.unit == u.M_sun
         assert tl.target[0].planet.name == "HD 1 b"
+
+    def test_empty_numeric_cell_reads_as_nan(self, target_xlsx):
+        """A missing number becomes NaN, with or without a unit, instead of an error or ''.
+
+        The Mission Candidate Sample has planets without a K magnitude, which
+        ExoRad keeps only as metadata.
+        """
+        wb = openpyxl.load_workbook(target_xlsx)
+        wb["Sheet1"].cell(
+            row=4, column=7, value="[]"
+        )  # dimensionless, as in the Ariel lists
+        wb["Sheet1"].cell(
+            row=6, column=7
+        ).value = None  # magk of GJ 2 (cell(value=None) would not clear it)
+        wb["Sheet1"].cell(row=6, column=10).value = None  # R of GJ 2 b
+        wb.save(target_xlsx)
+        tl = XLXSTargetList(target_xlsx)
+        assert tl.target[0].star.magk == 7.0
+        assert np.isnan(tl.target[1].star.magk)
+        # the planet R column of the fixture has no unit
+        assert np.isnan(tl.target[1].planet.R)
+        assert tl.target[1].star.Teff == 3400 * u.K
+        assert tl.target[1].star.name == "GJ 2"
 
     def test_dispatch_via_load_target_list(self, target_xlsx):
         out = LoadTargetList()(target_list=target_xlsx)

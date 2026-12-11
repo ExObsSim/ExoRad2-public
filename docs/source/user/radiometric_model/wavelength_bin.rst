@@ -8,14 +8,14 @@ Wavelength bins
    :language: xml
 
 Each row of the radiometric table is one wavelength bin. A photometer has a
-single bin; a spectrometer has many, and how they are laid out is set by the
-:xml:`<targetR>` key of the channel.
+single bin, while a spectrometer has many. How the bins are laid out is set by
+the :xml:`<targetR>` key of the channel.
 
 Photometer
 ==========
 
-:func:`~exorad.models.instruments.photometer.Photometer.builder` creates one bin. Its
-centre is the mean of :xml:`<wl_min>` and :xml:`<wl_max>` and its width is
+:func:`~exorad.models.instruments.photometer.Photometer.builder` creates one bin.
+Its centre is the mean of :xml:`<wl_min>` and :xml:`<wl_max>`, and its width is
 :math:`wl_{max}-wl_{min}`:
 
 .. code-block:: xml
@@ -29,14 +29,15 @@ centre is the mean of :xml:`<wl_min>` and :xml:`<wl_max>` and its width is
 Spectrometer
 ============
 
-:func:`~exorad.models.instruments.spectrometer.Spectrometer.builder` first builds the
-**pixel grid** from the wavelength solution — a table mapping detector position
-to wavelength, given as :xml:`<wlSolution><data>`. Pixel centres are spaced by
-the detector pixel pitch :xml:`<detector><delta_pix>`; each pixel's wavelength
-and bandwidth follow from the solution. Those become ``wl_pix_center`` and
-``pixel_bandwidth`` in the built instrument.
+The bins of a spectrometer are built on top of its pixels, so
+:func:`~exorad.models.instruments.spectrometer.Spectrometer.builder` first builds
+the **pixel grid** from the wavelength solution. This is a table that maps the
+detector position to the wavelength, given as :xml:`<wlSolution><data>`. Pixel
+centres are spaced by the detector pixel pitch :xml:`<detector><delta_pix>`, and
+the wavelength and bandwidth of each pixel follow from the solution. They become
+``wl_pix_center`` and ``pixel_bandwidth`` in the built instrument.
 
-The observable bins are then set by :xml:`<targetR>`:
+Now the observable bins are set by :xml:`<targetR>`:
 
 Native resolution
 -----------------
@@ -45,8 +46,9 @@ Native resolution
 
    <targetR> native </targetR>
 
-One bin per pixel: the bin centres are ``wl_pix_center`` and the widths are
-``pixel_bandwidth``. This is also the default if :xml:`<targetR>` is missing.
+There is one bin per pixel, so the bin centres are ``wl_pix_center`` and the
+widths are ``pixel_bandwidth``. This is also the default if :xml:`<targetR>` is
+missing.
 
 Fixed resolving power
 ---------------------
@@ -74,14 +76,14 @@ Wavelength-dependent resolving power
        <datafile> __ConfigPath__/data/R_of_wl.csv </datafile>
    </targetR>
 
-A tab-separated file with columns ``W`` (wavelength) and ``R``. ExoRad walks
-from :xml:`<wl_min>` to :xml:`<wl_max>`, at each step reading :math:`R(\lambda)`
-and advancing by :math:`\lambda + \lambda/R`. A final bin narrower than half its
-neighbour is merged into the previous one to avoid a sliver at the channel
-edge.
+The file is tab-separated, with columns ``W`` (wavelength) and ``R``. ExoRad walks
+from :xml:`<wl_min>` to :xml:`<wl_max>`. At each step it reads :math:`R(\lambda)`
+and advances by :math:`\lambda + \lambda/R`. To avoid a sliver at the channel
+edge, a final bin narrower than half its neighbour is merged into the previous
+one.
 
 Table columns
 =============
 
-Whichever mode is used, the builder writes ``Wavelength`` (centres),
-``Bandwidth`` (widths), ``LeftBinEdge`` and ``RightBinEdge`` for every row.
+Whichever mode is used, for every row the builder writes ``Wavelength`` (centres),
+``Bandwidth`` (widths), ``LeftBinEdge`` and ``RightBinEdge``.

@@ -10,6 +10,22 @@ Unreleased changes live as fragments in `changelog.d/` and are merged here by
 
 <!-- scriv-insert-here -->
 
+## [2.4.1] - Empty cells in xlsx target lists
+
+### Changed
+
+- The user guide, the contributing pages, the README and the release notes for
+  maintainers are written again in one plain voice, in British English. Only
+  the wording changed: the facts, commands, keys and examples are the same.
+
+### Fixed
+
+- `XLXSTargetList` reads an empty cell of a numeric column as NaN. Before, a
+  single empty cell, such as a star without a K magnitude in the Ariel Mission
+  Candidate Sample, made the whole column a list and the reader failed with a
+  `TypeError` when it applied the unit. Columns of text, such as the names, are
+  read as before.
+
 ## [2.4.0] - HDF5 optical elements and ExoSim PSFs
 
 ### Added

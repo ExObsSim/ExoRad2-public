@@ -4,15 +4,15 @@
 Radiometric model
 =================
 
-Once the payload has been built (:ref:`prepare_payload`) and a target prepared
-(:ref:`prepare_target`), ExoRad propagates the light to the detector and fills a
-**radiometric table**, one row per photometric channel or spectral bin. Each row
-carries the wavelength grid, the signal from the star and from every diffuse
-source, and the noise budget expressed as a relative noise on a one-hour time
-scale.
+Once the payload has been built (:ref:`prepare_payload`) and a target has been
+prepared (:ref:`prepare_target`), ExoRad can propagate the light to the detector
+and fill a **radiometric table**. The table has one row per photometric channel
+or spectral bin, and each row carries the wavelength grid, the signal from the
+star and from every diffuse source, and the noise budget, expressed as a
+relative noise on a one-hour time scale.
 
-This section explains every quantity in that table, in the order ExoRad
-computes it.
+In this section we go through every quantity of that table, in the same order
+ExoRad computes it.
 
 .. grid:: 2 2 3 3
     :gutter: 3
@@ -105,24 +105,25 @@ computes it.
 Pipeline
 ========
 
-The radiometric model is the sequence of tasks run by
-:class:`~exorad.tasks.targetHandler.ObserveTarget` for every target:
+The radiometric model is the sequence of tasks that
+:class:`~exorad.tasks.targetHandler.ObserveTarget` runs for every target:
 
-#. :class:`~exorad.tasks.targetHandler.PrepareTarget` — create the empty
+#. :class:`~exorad.tasks.targetHandler.PrepareTarget` creates the empty
    channel tables from the built payload.
-#. :class:`~exorad.tasks.foregroundHandler.EstimateForegrounds` — build the
+#. :class:`~exorad.tasks.foregroundHandler.EstimateForegrounds` builds the
    zodiacal and sky radiances on the common wavelength grid
    (:ref:`foregrounds`).
-#. :class:`~exorad.tasks.propagateLight.PropagateForegroundLight` — propagate
-   every diffuse source to the detector and write its ``<name>_signal`` and
+#. :class:`~exorad.tasks.propagateLight.PropagateForegroundLight` propagates
+   every diffuse source to the detector and writes its ``<name>_signal`` and
    ``<name>_MaxSignal_inPixel`` columns.
-#. :class:`~exorad.tasks.loadSource.LoadSource` — attach the stellar SED
+#. :class:`~exorad.tasks.loadSource.LoadSource` attaches the stellar SED
    (:ref:`prepare_target`).
-#. :class:`~exorad.tasks.propagateLight.PropagateTargetLight` — propagate the
-   star to the detector and write ``starSignal``, ``star_signal_inAperture``
+#. :class:`~exorad.tasks.propagateLight.PropagateTargetLight` propagates the
+   star to the detector and writes ``starSignal``, ``star_signal_inAperture``
    and ``star_MaxSignal_inPixel`` (:ref:`estimate_signal`).
-#. :class:`~exorad.tasks.noiseHandler.EstimateNoise` — the timing model, the
-   multiaccum gains and every noise term (the rest of this section).
+#. :class:`~exorad.tasks.noiseHandler.EstimateNoise` computes the timing model,
+   the multiaccum gains and every noise term. This is the rest of this section.
 
-:class:`~exorad.tasks.targetHandler.ObserveTargetlist` iterates this over a
-whole target list, optionally in parallel with the ``-n`` CLI flag.
+To run the same sequence on a whole target list we use
+:class:`~exorad.tasks.targetHandler.ObserveTargetlist`, which iterates over the
+targets and can do it in parallel with the ``-n`` CLI flag.

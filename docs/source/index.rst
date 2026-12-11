@@ -5,23 +5,23 @@ ExoRad 2 documentation
 ======================
 
 **ExoRad 2** is a generic radiometric model for point-source photometry and
-spectroscopy. Given the description of an observational target and of an
-instrument, it estimates the performance metrics you need early in a mission or
-instrument design: signal and noise budgets, saturation and frame times,
-photometric apertures and the wavelength bins — fast, and without simulating the
-time-domain focal plane.
+spectroscopy. We give it the description of an observational target and of an
+instrument, and it estimates the performance metrics that are needed early in a
+mission or instrument design: the signal and noise budgets, the saturation and
+frame times, the photometric apertures and the wavelength bins. It does this
+quickly, because it does not simulate the time-domain focal plane.
 
 ExoRad 2 is the radiometric core of the Ariel radiometric simulator
 `ArielRad <https://doi.org/10.1007/s10686-020-09676-7>`__ and of
-`ExoSim 2 <https://exosim2-public.readthedocs.io/>`__. It can be used as a
-standalone command-line tool or as a library.
+`ExoSim 2 <https://exosim2-public.readthedocs.io/>`__. The user can run it as a
+standalone command-line tool or use it as a library.
 
 .. admonition:: Do you need the full simulation?
     :class: seealso
 
     ExoRad gives you signal and noise **budgets**. If you need the time-domain
-    focal plane — sub-exposures, pointing jitter, non-destructive reads and
-    detector systematics against a known truth — use
+    focal plane, with its sub-exposures, pointing jitter, non-destructive reads
+    and detector systematics against a known truth, use
     `ExoSim 2 <https://exosim2-public.readthedocs.io/>`__, which builds on
     ExoRad's radiometric model.
 
@@ -141,6 +141,6 @@ Acknowledgments
 We thank Ahmed Al-Refaie for his support during the development and the
 inspiration provided by his code,
 `TauREx3 <https://iopscience.iop.org/article/10.3847/1538-4357/ac0252>`__;
-Andreas Papageorgiou for the :class:`~exorad.tasks.task.Task` class; and Billy
+Andreas Papageorgiou for the :class:`~exorad.tasks.task.Task` class, and Billy
 Edwards for the thorough tests. ExoRad 2 has been developed under the umbrella
 of the `Ariel Space Mission <https://arielmission.space/>`__.

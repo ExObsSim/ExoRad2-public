@@ -7,10 +7,10 @@ Read noise
 .. role:: xml(code)
    :language: xml
 
-Read noise is added by the detector electronics every time the array is read
-out. :class:`~exorad.tasks.noiseHandler.EstimateNoiseInChannel` treats it as a
-constant per-pixel value that scales with the window area and inversely with the
-frame time.
+The detector electronics add read noise every time the array is read out.
+:class:`~exorad.tasks.noiseHandler.EstimateNoiseInChannel` treats it as a
+constant per-pixel value, which scales with the window area and inversely with
+the frame time.
 
 Model
 =====
@@ -29,7 +29,7 @@ where
 - :math:`W` is the window size in pixels (:ref:`estimate_apertures`);
 - :math:`t_{frame}` is the frame time (:ref:`timing_model`).
 
-The shorter the frame time the more often the array is read in a given
+The shorter the frame time, the more often the array is read in a given
 observation, so the read-noise rate grows as :math:`1/\sqrt{t_{frame}}`.
 
 .. code-block:: xml

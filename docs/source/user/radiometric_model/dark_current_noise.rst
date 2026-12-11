@@ -7,8 +7,8 @@ Dark current noise
 .. role:: xml(code)
    :language: xml
 
-Thermally generated electrons accumulate over the whole photometric window even
-in the absence of light. Their shot noise is computed by
+Even in the absence of light, thermally generated electrons accumulate over the
+whole photometric window. Their shot noise is computed by
 :class:`~exorad.tasks.noiseHandler.EstimateNoiseInChannel`:
 
 .. math::
@@ -31,5 +31,4 @@ where
    </detector>
 
 The result is the ``darkcurrent_noise`` column, again as a relative noise on a
-one-hour time scale. It enters the :ref:`total noise <total_noise>` in
-quadrature.
+one-hour time scale. It enters the :ref:`total noise <total_noise>` in quadrature.

@@ -7,25 +7,25 @@ Guidelines
 Found a bug? Open an issue on the
 `GitHub repository <https://github.com/ExObsSim/ExoRad2-public/issues>`__.
 
-The rest of this page is for anyone changing the code. ``AGENTS.md`` at the
+The rest of this page is for anyone who changes the code. ``AGENTS.md`` at the
 repository root and the notes under ``docs/ai-agents/`` carry the same
-information for AI coding assistants — see :ref:`agentic_support`.
+information for AI coding assistants (see :ref:`agentic_support`).
 
 Coding conventions
 ==================
 
 The code follows :pep:`8` and the Zen of Python (``import this``). Formatting
-and linting are done by `ruff <https://docs.astral.sh/ruff/>`__ and run through
-``pre-commit``; the CI gates ``ruff check`` and ``ruff format --check`` on
+and linting are done by `ruff <https://docs.astral.sh/ruff/>`__ through
+``pre-commit``, and the CI gates ``ruff check`` and ``ruff format --check`` on
 ``exorad/`` and ``tests/``.
 
-Some ``pep8-naming`` rules are switched off on purpose: the public API and the
+Some ``pep8-naming`` rules are switched off on purpose. The public API and the
 payload keys use camelCase and PascalCase to match the XML and the science
-conventions, and renaming them would break configuration files.
+conventions, so renaming them would break the configuration files.
 
 New or reworked modules should carry type annotations. ``nox -s type-check``
-runs mypy — lenient on the untyped legacy code, strict on the modules listed in
-``pyproject.toml``.
+runs mypy, which is lenient on the untyped legacy code and strict on the modules
+listed in ``pyproject.toml``.
 
 Install the hooks once:
 
@@ -36,10 +36,11 @@ Install the hooks once:
 Documentation
 =============
 
-Public functions and classes are documented with numpydoc_ docstrings; the API
-reference is generated from them by `sphinx-autoapi
+Public functions and classes are documented with numpydoc_ docstrings, and the
+API reference is generated from them by `sphinx-autoapi
 <https://sphinx-autoapi.readthedocs.io/>`__. The narrative pages are
-reStructuredText_ (Markdown is also accepted via MyST). Two nox sessions help:
+reStructuredText_ (Markdown is also accepted via MyST). Two nox sessions help
+with the build:
 
 .. code-block:: console
 
@@ -50,7 +51,7 @@ Testing
 =======
 
 The suite lives in ``tests/`` and runs with pytest_. Coverage must stay at or
-above 92% (``--cov-fail-under=92``). Add a test with every change.
+above 92% (``--cov-fail-under=92``), so add a test with every change.
 
 .. code-block:: console
 
@@ -64,18 +65,18 @@ Tests must not depend on network access or open figure windows
 Versioning and releases
 =======================
 
-Versions are derived from ``vX.Y.Z`` git tags by ``setuptools-scm`` — there is
-nothing to bump by hand. A commit on ``develop`` reports as
+Versions are derived from the ``vX.Y.Z`` git tags by ``setuptools-scm``, so there
+is nothing to bump by hand. A commit on ``develop`` reports as
 ``X.Y.(Z+1).devN``.
 
 The scheme is `Semantic Versioning <semver_>`__ (PEP 440 compliant):
 
-- **major** — the code is no longer compatible with the previous release;
-- **minor** — a new feature that may change the results;
-- **patch** — a bug fix or a small change that does not affect the user.
+- **major**: the code is no longer compatible with the previous release;
+- **minor**: a new feature that may change the results;
+- **patch**: a bug fix or a small change that does not affect the user.
 
-Releases are cut with ``nox -s release``. The full workflow — changelog
-fragments, the publish pipeline and the one-time PyPI / GitHub setup — is in
+Releases are cut with ``nox -s release``. The full workflow, with the changelog
+fragments, the publish pipeline and the one-time PyPI / GitHub setup, is in
 :ref:`releasing`.
 
 Source control
@@ -86,12 +87,12 @@ mirrored to the public
 `ExObsSim/ExoRad2-public <https://github.com/ExObsSim/ExoRad2-public>`__. Two
 branches matter:
 
-- ``master`` — stable, tagged releases; mirrored to the public repository;
-- ``develop`` — the integration branch for new work.
+- ``master``: stable, tagged releases, mirrored to the public repository;
+- ``develop``: the integration branch for new work.
 
 Contributors without write access use the `fork-and-pull <Fork-and-Pull_>`__
-model: fork the repository, implement the change on a branch, and open a pull
-request against ``develop``.
+model. They fork the repository, implement the change on a branch, and open a
+pull request against ``develop``.
 
 .. _Fork-and-Pull: https://en.wikipedia.org/wiki/Fork_and_pull_model
 .. _reStructuredText: https://docutils.sourceforge.io/rst.html

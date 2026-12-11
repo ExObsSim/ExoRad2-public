@@ -7,12 +7,12 @@ Multiaccum
 .. role:: xml(code)
    :language: xml
 
-A near-infrared detector is usually read *non-destructively* several times
-during an integration and the ramp is fitted. Compared with a single
-correlated-double-sample (CDS) pair this reduces the read-noise contribution and
-slightly changes the photon-noise statistics. ExoRad captures both effects with
-the multiaccum gain factors of :func:`~exorad.models.noise.multiaccum`,
-following Rauscher et al. (2007).
+A near-infrared detector is usually read *non-destructively* several times during
+an integration, and the ramp is then fitted. Compared with a single
+correlated-double-sample (CDS) pair, this reduces the read-noise contribution and
+slightly changes the photon-noise statistics. ExoRad takes both effects into
+account with the multiaccum gain factors of
+:func:`~exorad.models.noise.multiaccum`, following Rauscher et al. (2007).
 
 Number of reads
 ===============
@@ -21,7 +21,7 @@ Number of reads
 
 where :math:`t_{frame}` comes from the :ref:`timing_model` and :math:`f_{NDR}`
 is the non-destructive-read frequency :xml:`<detector><freqNDR>`. If
-:math:`n_{read} < 2` it is forced to 2 (CDS).
+:math:`n_{read} < 2`, it is forced to 2 (CDS).
 
 Read-noise gain
 ===============
@@ -41,8 +41,8 @@ Shot-noise gain
 
 :math:`m` is the number of frames averaged per read group, from
 :xml:`<detector><multiaccumM>` (default :math:`m = 1`). In the current
-implementation :math:`t_f = 0`, so the bracket evaluates to 1 and
-:math:`G_{shot}` depends only on :math:`n_{read}`.
+implementation :math:`t_f = 0`, so the bracket evaluates to 1 and :math:`G_{shot}`
+depends only on :math:`n_{read}`.
 
 .. code-block:: xml
 

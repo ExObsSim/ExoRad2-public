@@ -6,8 +6,8 @@ Releasing ExoRad 2
 Versioning
 ----------
 
-Versions are **derived from git tags** by ``setuptools-scm``. There is no
-version string to bump by hand: ``pyproject.toml`` declares ``dynamic =
+Versions are **derived from git tags** by ``setuptools-scm``, so there is no
+version string to bump by hand. ``pyproject.toml`` declares ``dynamic =
 ["version"]`` and the build writes ``exorad/_version.py`` (git-ignored).
 
 - on a release tag ``vX.Y.Z`` the version is ``X.Y.Z``
@@ -19,16 +19,17 @@ Changelog fragments
 -------------------
 
 Unreleased changes are **not** written straight into ``CHANGELOG.md``. When a
-unit of work is finished, add a fragment:
+unit of work is finished, we add a fragment:
 
 .. code-block:: console
 
    $ nox -s changelog-fragment
 
-This drops a timestamped Markdown file in ``changelog.d/``. Fill it in using the
-Keep a Changelog categories as level-3 headings (``### Added``, ``### Changed``,
-``### Fixed`` …). Fragments are collected into ``CHANGELOG.md`` at release time,
-so they keep merge conflicts out of the changelog.
+This creates a timestamped Markdown file in ``changelog.d/``. The file is filled
+in with the Keep a Changelog categories as level-3 headings (``### Added``,
+``### Changed``, ``### Fixed`` ...). The fragments are collected into
+``CHANGELOG.md`` at release time, so they keep merge conflicts out of the
+changelog.
 
 Cutting a release
 -----------------
@@ -68,7 +69,7 @@ Pushing the tag triggers ``.github/workflows/release.yml``:
 
 ``sync-to-public.yml`` mirrors the ``master`` code to
 `ExObsSim/ExoRad2-public <https://github.com/ExObsSim/ExoRad2-public>`__ on every
-push. PyPI publishing uses `trusted publishing
+push. The PyPI publishing uses `trusted publishing
 <https://docs.pypi.org/trusted-publishers/>`__ (OIDC), so no API tokens are
 stored.
 
@@ -79,10 +80,10 @@ One-time setup
   `pypi.org <https://pypi.org/manage/account/publishing/>`__ and
   `test.pypi.org <https://test.pypi.org/manage/account/publishing/>`__:
   owner ``ExObsSim``, repository ``ExoRad2.0``, workflow ``release.yml``,
-  environment left **blank**. No GitHub deployment environments are used (they
-  are not available for private repositories on the free plan); OIDC trusted
-  publishing works without them.
-- Add a repository secret ``PUBLIC_REPO_TOKEN`` — a fine-grained PAT with
-  ``contents: write`` on ``ExObsSim/ExoRad2-public`` — used by
+  environment left **blank**. No GitHub deployment environments are used, because
+  they are not available for private repositories on the free plan, and OIDC
+  trusted publishing works without them.
+- Add a repository secret ``PUBLIC_REPO_TOKEN``, a fine-grained PAT with
+  ``contents: write`` on ``ExObsSim/ExoRad2-public``. It is used by
   ``sync-to-public.yml`` and the ``mirror-release`` job.
 - Make sure the release author can fast-forward ``master`` (branch protection).
